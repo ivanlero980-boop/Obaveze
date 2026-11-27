@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#007a3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Obaveze"><link rel="manifest" href="manifest.json?v=20260904-65"><link rel="apple-touch-icon" href="icon-192.png?v=20260904-65"><title>Obaveze</title>
+<meta name="theme-color" content="#007a3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Obaveze"><link rel="manifest" href="manifest.json?v=20261127-66"><link rel="apple-touch-icon" href="icon-192.png?v=20261127-66"><title>Obaveze</title>
 <style>
 :root{
   --bg:#f5f7f6;
@@ -486,6 +486,79 @@ nav button.on:after{
 
 .quietSection h2{color:var(--mute);font-weight:500}
 .quietNote{font-size:12px;color:var(--mute)}
+
+/* ===== v66 laptop raspored (>=1024px). Telefon ostaje nepromijenjen. ===== */
+@media (min-width:1024px){
+  body{font-size:15px}
+  button,input,select,textarea{font-size:15px}
+  /* Bočna navigacija umjesto donje */
+  nav{top:0;bottom:0;left:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;
+      border-top:0;border-right:1px solid var(--line);padding:22px 14px;background:#fff}
+  nav:before{content:"";display:block;height:46px;margin:0 6px 26px;
+      background:url("logo-grawe-2021.png") left center/contain no-repeat}
+  nav .inner{width:100%;display:flex;flex-direction:column;gap:4px}
+  nav button{min-height:46px;flex-direction:row;justify-content:flex-start;gap:12px;
+      padding:10px 14px;border-radius:12px;font-size:14px;font-weight:650;color:#56615b}
+  nav button:hover{background:#f3f6f4}
+  nav button.on{background:var(--green-soft);color:var(--green-deep)}
+  nav button.on:after{left:0;right:auto;top:10px;bottom:10px;width:3px;height:auto}
+  .navIcon{width:22px;height:22px;flex:0 0 22px}
+
+  /* Šira radna površina */
+  .app{max-width:none;margin:0 0 0 232px;padding:0 36px 48px}
+  #view{max-width:1240px;margin:0 auto}
+  .top,.dashboardHero{margin:0 0 18px;border-radius:0 0 20px 20px;padding-left:26px;padding-right:26px}
+  .dashboardHero .logoPlate{display:none}
+  .heroTop{justify-content:flex-end}
+  .heroBody{grid-template-columns:minmax(0,1fr) 150px;margin-top:0}
+  .greeting{font-size:26px}
+  .heroSub{font-size:14px}
+
+  /* Pregled: KPI u jednom redu, sekcije u dvije kolone */
+  .dashboardContent{padding:0}
+  .dashboardKpis{gap:14px}
+  .summaryTile{min-height:104px;padding:14px 10px}
+  .summaryTitle{font-size:12px}
+  .summaryValue{font-size:30px}
+  .summaryFoot{font-size:11px}
+  .dashGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;align-items:start}
+  .dashWide{grid-column:1/-1}
+  .rowTitle{font-size:14.5px}
+  .rowMeta,.rowDue{font-size:12px}
+
+  /* Liste kartica u dvije kolone na glavnim ekranima */
+  .app .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .app .list>.empty{grid-column:1/-1}
+  .app .btnrow{max-width:520px}
+  .filterBar,.actionSearch{max-width:620px}
+  [data-item],[data-note],[data-meeting],[data-series-main],[data-project-series],
+  [data-dashboard-meeting],[data-meeting-note],.menuItem{transition:background .12s,box-shadow .12s}
+  [data-item]:hover,[data-note]:hover,[data-meeting]:hover,[data-series-main]:hover,[data-project-series]:hover,
+  [data-dashboard-meeting]:hover,[data-meeting-note]:hover,.menuItem:hover{background:#f8fbf9;box-shadow:0 5px 16px rgba(27,54,40,.09);cursor:pointer}
+
+  /* Dijalozi: bočni panel preko cijele visine, glavni ekran ostaje vidljiv lijevo */
+  dialog{width:min(940px,calc(100vw - 260px));max-width:none;height:100vh;max-height:100vh;margin:0 0 0 auto}
+  dialog .sheet{height:100%;max-height:100vh;border-radius:22px 0 0 22px;border-right:0;padding:26px 30px 40px}
+  dialog::backdrop{background:rgba(12,24,17,.22);backdrop-filter:none}
+  .sheet h2{font-size:21px}
+  .sheet textarea{min-height:120px;line-height:1.5}
+  .sheet .noteInput{min-height:260px}
+  .sheet .minutesFreeText{min-height:110px}
+
+  /* Sastanak: agenda lijevo, akcije desno */
+  .meetingCols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:4px}
+  .meetingColSide{padding-left:22px;border-left:1px solid var(--line)}
+  .meetingColSide .meetingActionsHead{margin-top:18px}
+  .meetingAddGrid{grid-template-columns:repeat(3,minmax(0,180px))}
+  .sheet .meetingKpis{max-width:560px}
+
+  /* Zapisnik zadržava širinu dokumenta */
+  .minutesPreview,.proMinutesPreview{max-width:820px;margin-left:auto;margin-right:auto}
+  .proActionTable{min-width:0}
+
+  /* Dugme + u donjem desnom uglu radne površine */
+  .fab{right:36px;bottom:32px;width:58px;height:58px;border:0}
+}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav">
@@ -620,6 +693,7 @@ function renderBrowserLanding(){
   <div class="localBadge">● Lokalna aplikacija</div>
   <p>Radni podaci se čuvaju samo u instaliranoj aplikaciji na ovom uređaju. Ova web stranica služi samo za instalaciju i ažuriranje aplikacije.</p>
   <div class="steps"><b>Na iPhone-u</b>Otvori Share meni u Safariju i izaberi <strong>Add to Home Screen</strong>. Nakon instalacije, za svakodnevni rad otvaraj samo ikonicu <strong>Obaveze</strong> sa početnog ekrana.</div>
+  <div class="steps"><b>Na laptopu (Edge ili Chrome)</b>U adresnoj traci klikni ikonicu za instalaciju (ili meni ⋯ → <strong>Aplikacije → Instaliraj ovu lokaciju kao aplikaciju</strong>). Aplikacija se otvara u svom prozoru, sa sopstvenim lokalnim podacima. Postojeće podatke sa telefona prenosiš preko <strong>Backup</strong> na telefonu i <strong>Vrati backup</strong> na laptopu.</div>
  </div></section>`;
 }
 
@@ -780,25 +854,27 @@ function vPregled(){
   ${tile(ICONS.calendar,"Rokovi danas",dueToday.length,dueToday.length===1?"stavka":"stavki","due")}
  </div>
 
- ${(overdue.length||overdueMeetings.length)?`<div class="sectionHead"><h2>Kasni</h2>${overdueMeetings.length?"":`<button class="sectionLink" data-go="akcije">Prikaži sve ›</button>`}</div>
- <div class="sectionCard">${overdueHTML}${overdueMeetingsHTML}</div>`:""}
+ <div class="dashGrid">
+ ${(overdue.length||overdueMeetings.length)?`<div class="dashBlock dashWide"><div class="sectionHead"><h2>Kasni</h2>${overdueMeetings.length?"":`<button class="sectionLink" data-go="akcije">Prikaži sve ›</button>`}</div>
+ <div class="sectionCard">${overdueHTML}${overdueMeetingsHTML}</div></div>`:""}
 
  ${todayRows.length
- ? `<div class="sectionHead"><h2>Danas</h2><button class="sectionLink" data-go="akcije">Prikaži sve ›</button></div>
-    <div class="sectionCard">${todayHTML}</div>`
- : quiet("Danas","nema rokova")}
+ ? `<div class="dashBlock"><div class="sectionHead"><h2>Danas</h2><button class="sectionLink" data-go="akcije">Prikaži sve ›</button></div>
+    <div class="sectionCard">${todayHTML}</div></div>`
+ : `<div class="dashBlock">${quiet("Danas","nema rokova")}</div>`}
 
  ${dashboardArea==="Poslovno"
  ? (upcomingMeetings.length
-   ? `<div class="sectionHead"><h2>Sastanci</h2><button class="sectionLink" data-go="sastanci">Prikaži sve ›</button></div>
-      <div class="sectionCard">${meetingsHTML}</div>`
-   : quiet("Sastanci","nema u 7 dana"))
+   ? `<div class="dashBlock"><div class="sectionHead"><h2>Sastanci</h2><button class="sectionLink" data-go="sastanci">Prikaži sve ›</button></div>
+      <div class="sectionCard">${meetingsHTML}</div></div>`
+   : `<div class="dashBlock">${quiet("Sastanci","nema u 7 dana")}</div>`)
  : ""}
 
  ${next7.length
- ? `<div class="sectionHead"><h2>Dospijeva u narednih 7 dana</h2><button class="sectionLink" data-go="akcije">Prikaži sve ›</button></div>
-    <div class="sectionCard">${next7HTML}</div>`
- : quiet("Dospijeva u narednih 7 dana","nema rokova")}
+ ? `<div class="dashBlock"><div class="sectionHead"><h2>Dospijeva u narednih 7 dana</h2><button class="sectionLink" data-go="akcije">Prikaži sve ›</button></div>
+    <div class="sectionCard">${next7HTML}</div></div>`
+ : `<div class="dashBlock">${quiet("Dospijeva u narednih 7 dana","nema rokova")}</div>`}
+ </div>
  </div>`;
 
  $("#view").querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{dashboardArea=b.dataset.area;render()});
@@ -1932,11 +2008,14 @@ function meetingDialog(id){
    <button class="btn" id="kmAddAction">+ Akcija</button>
    <button class="btn" id="kmAddNote">+ Beleška</button>
   </div>`:""}
+  <div class="meetingCols"><div class="meetingColMain">
   <div class="sectionHead" style="margin-top:18px"><h2>Agenda</h2><div class="row"><span class="countBadge">${agenda.length}</span>${!finished?`<button class="sectionLink" id="kmManageAgenda">Uredi agendu</button>`:""}</div></div>
   ${agenda.length?`<div class="list">${agenda.map(agendaCard).join("")}</div>`:`<div class="empty">Nema stavki agende.</div>`}
   ${meetingNotes.length?`<div class="sectionHead"><h2>Beleške</h2><span class="countBadge">${meetingNotes.length}</span></div><div class="list">${meetingNotes.map(n=>`<div class="card tight" data-meeting-note="${n.ID}"><b>${esc(n.Zadatak)}</b></div>`).join("")}</div>`:""}
-  <div class="sectionHead"><h2>Akcije</h2></div>
+  </div><div class="meetingColSide">
+  <div class="sectionHead meetingActionsHead"><h2>Akcije</h2></div>
   ${group("Kasni",late)}${group("Danas",todayA)}${group("Dospijeva u narednih 7 dana",week)}${group("Kasnije",later)}${!openA.length?`<div class="empty">Nema otvorenih akcija sa ovog sastanka.</div>`:""}
+  </div></div>
   ${finished&&ser?`<button class="btn pri" style="width:100%;margin-top:18px" id="kmNextMeeting">Zakaži sljedeći sastanak iste serije</button>`:""}
   ${!finished?`<button class="btn pri" style="width:100%;margin-top:18px" id="kmFinish">Završi sastanak</button>`:""}
   <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="kmEdit">Uredi sastanak</button>${finished?`<button class="btn grow" id="kmReopen">Ponovo otvori</button>`:`<button class="btn danger grow" id="kmDelete">Obriši</button>`}</div>`,`meeting:${id}`,{refresh:()=>meetingDialog(id)});
@@ -2836,7 +2915,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20260904-65").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261127-66").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -2851,6 +2930,7 @@ if(isStandalone()){
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{route=b.dataset.nav;render()});
  $("#fab").onclick=()=>{if(route==="akcije")editItem(null,"Akcija");else if(route==="projekti")editSeries(null,false,{Tip:"Projektna"});else if(route==="sastanci")editMeeting();else if(route==="beleske")editItem(null,"Beleška");else quickAdd()};
  $("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))closeDlg()});
+ $("#dlg").addEventListener("cancel",e=>{e.preventDefault();navBack()});
  norm();render();
 }else{
  renderBrowserLanding();
